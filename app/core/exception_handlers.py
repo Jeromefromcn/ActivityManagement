@@ -7,9 +7,7 @@ from app.api.schemas.base_response import BaseResponse
 
 
 async def global_exception_handler(request: Request, exc: Exception):
-    """
-    A global exception handler to catch any unhandled exceptions and return a consistent error response.
-    """
+    #A global exception handler to catch any unhandled exceptions and return a consistent error response.
     traceback_list = traceback.format_exc().split("\n")
     return JSONResponse(
         status_code = 500,
@@ -18,5 +16,5 @@ async def global_exception_handler(request: Request, exc: Exception):
 
 
 def register_exception_handlers(app: FastAPI):
-    """Register the global exception handler."""
+    #Register the global exception handler.
     app.add_exception_handler(Exception, global_exception_handler)

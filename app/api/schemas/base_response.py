@@ -7,9 +7,8 @@ T = TypeVar('T')
 
 
 class BaseResponse(BaseModel, Generic[T]):
-    """
-    A base response model for all API endpoints to ensure consistent structure.
-    """
+
+    #A base response model for all API endpoints to ensure consistent structure.
     success: bool
     message: str
     data: Optional[T] = None  # The actual response data, optional for error cases
