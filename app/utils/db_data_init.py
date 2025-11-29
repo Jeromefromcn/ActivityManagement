@@ -12,7 +12,7 @@ from app.presistence.repositories.impl.event_repository import EventRepository
 from app.presistence.repositories.impl.event_seats_repository import EventSeatsRepository
 from app.presistence.repositories.impl.user_repository import UserRepository
 
-
+# initialize pre-configured data for testing purpose
 def init_data():
     logger.info("Initializing data")
     session = get_db_session_sync()

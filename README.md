@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This is a Activity Management System designed for HKMU Language Center. It has functions below:
+This is an Activity Management System designed for HKMU Language Center. It has functions below:
 #### For facilitator
 - Login
 - Event creation
@@ -31,7 +31,7 @@ Activate the env
 conda activate activity_management
 ```
 
-go to the ActivityManagement folder and install the required dependencies:
+Go to the ActivityManagement folder and install the required dependencies:
 
 ```bash
 pip install -r requirements.txt

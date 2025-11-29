@@ -9,7 +9,7 @@ from app.service.i_user_service import IUserService
 
 router = APIRouter(prefix = "/auth")
 
-
+# user login function to identify the user type for further operations
 @router.post("/login", response_model = BaseResponse[UserSchema])
 def login(hkmu_id: str, user_type: str, service: IUserService = Depends(get_user_service)) -> BaseResponse[UserSchema]:
     user_model = service.login(hkmu_id, UserTypeEnum.__getitem__(user_type))

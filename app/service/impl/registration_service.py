@@ -15,6 +15,7 @@ from app.presistence.repositories.i_user_repository import IUserRepository
 from app.service.i_registration_service import IRegistrationService
 
 
+# the most complicated logic of this project. depending on all the repositories
 class RegistrationService(IRegistrationService):
 
     def __init__(self, registration_repository: IRegistrationRepository,
@@ -30,8 +31,11 @@ class RegistrationService(IRegistrationService):
         if event_id is None or user_id is None:
             raise HTTPException(status_code = status.HTTP_400_BAD_REQUEST,
                                 detail = "You must provide both an event id and a user id")
+        # query event
         event = self.event_repository.query_event_by_id(event_id)
+        # query event seats
         event_seats = self.event_seats_repository.query_by_event_id(event_id)
+        # check event and evet seats existence
         if event is None or event_seats is None:
             raise HTTPException(status_code = status.HTTP_404_NOT_FOUND,
                                 detail = "No event existed")
@@ -39,17 +43,21 @@ class RegistrationService(IRegistrationService):
         if user is None:
             raise HTTPException(status_code = status.HTTP_404_NOT_FOUND,
                                 detail = "No user existed")
-
+        # business logic checking. only can register events that started registration, not yet conducted
+        # and still have remained seats
         self.__check_registration_rule(event, event_seats)
 
         event_seats.remain_seats -= 1
 
+        # update the newly remained seats
         self.event_seats_repository.update_event_seats(event_seats)
 
+        # create registration
         return self.registration_repository.create_registration(RegistrationModel(
             event_id = event_id, student_user_id = user_id, attendance_status = AttendanceStatusEnum.PENDING,
             created_by = user.hkmu_id, updated_by = user.hkmu_id))
 
+    # change the status of registration to attended
     def check_in(self, event_id: int, user_id: int) -> Optional[RegistrationModel]:
         if event_id is None or user_id is None:
             raise HTTPException(status_code = status.HTTP_400_BAD_REQUEST,

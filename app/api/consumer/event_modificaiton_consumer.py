@@ -11,6 +11,7 @@ from app.utils.topic_constant import EVENT_MODIFICATION
 
 class EventModificationConsumer(IConsumer):
 
+    # consume the event modification message for creating the EventSeats for Event modified.
     def consume(self):
         logger.info(f"{self.__class__.__name__} has started to consume topic {EVENT_MODIFICATION}")
         connection = get_redis_connection_sync()
